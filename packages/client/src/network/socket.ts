@@ -1,4 +1,5 @@
 import Messages from './messages';
+import LocalSocket from './localsocket';
 
 import log from '../lib/log';
 
@@ -61,7 +62,10 @@ export default class Socket {
         let url = this.config.ssl ? `wss://${host}` : `ws://${host}:${port}`;
 
         // Create a websocket connection with the url generated.
-        this.connection = new WebSocket(url);
+        // Local modification: ?offline=1 runs the server code in a Web Worker instead of a WebSocket.
+        this.connection = new URLSearchParams(window.location.search).get('offline') === '1'
+            ? (new LocalSocket() as unknown as WebSocket)
+            : new WebSocket(url);
 
         // Handler for when a connection is successfully established.
         this.connection.addEventListener('open', this.handleConnection.bind(this));

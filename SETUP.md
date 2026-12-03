@@ -5,6 +5,14 @@
 - Yarn 4 via Corepack (`corepack enable`; the repo pins `.yarn/releases/yarn-4.0.0-rc.40.cjs`).
 - MongoDB — optional. Without it (`SKIP_DATABASE=true`) the game runs but **nothing is saved** and every player is Admin rank.
 
+## Offline, no game server
+```bash
+./play-offline.sh      # Windows: play-offline.bat
+```
+Serves the prebuilt `packages/client/dist` as static files and opens `/?offline=1&guest=1`. To rebuild the in-browser server after
+editing server code: `cd packages/server && yarn tsx browser/build.ts && cd ../client && yarn build` (needs `.env` with `ACCEPT_LICENSE=true`).
+A static HTTP server is still required (browsers refuse module Workers from `file://`).
+
 ## One command
 ```bash
 ./start-game.sh        # Linux/macOS      (start-game.bat on Windows)

@@ -27,6 +27,7 @@ Baseline lives in the session scratchpad (`.../scratchpad/baseline`), NOT in thi
 - `DEPENDENCY_LICENSES.json`: 1,352 installed packages scanned from `package.json` fields: MIT 1,106, ISC 82, MIT-0 44, Apache-2.0 43, BSD 46, others small; 10 without a license field incl. `uWebSockets.js` (upstream project is Apache-2.0 per my memory, **not verified here**). Field scan only, not a legal review.
 
 ## Artifact (owner rule: every task ends with a playable Artifact)
+Playable build for P0-02 testing: https://claude.ai/artifact/RvwNNhacfknbdeeYNsdafU (version 3: same engine code as this baseline plus the in-browser server layer).
 A playable Artifact of the **unmodified** baseline is impossible: it needs a WebSocket server, and the Artifact sandbox can't host one. The only playable build is the pre-ROKA in-browser variant (my modified tree, B1-blocked): https://claude.ai/artifact/RvwNNhacfknbdeeYNsdafU . It is Kaetram, single-player, not saved, not ROKA. I did not republish it for P0-02 since nothing changed.
 
 ## Acceptance vs plan

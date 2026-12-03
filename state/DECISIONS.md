@@ -8,3 +8,4 @@ Owner decisions D001–D029 are in ROKA_MASTER_PROMPT_V2.6.md (source of truth);
 ## Owner decisions
 - 2026-12-03: APPROVE P0-01. Standing rule: each completed task ends with an Artifact the owner can test. B1/B2/workspace/scale decisions still open.
 - 2026-12-03 (owner, repeated): every completed task is delivered ONLY as a playable game Artifact to test in-game, not as a report page. Where a real server is required, the Artifact is the in-browser single-player build and must say so. Reports stay in the repo as supporting files.
+- 2026-12-03 owner: APPROVE P0-02.

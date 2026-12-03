@@ -5,3 +5,5 @@
 - Owner standing rule: every finished task is delivered as an Artifact for testing. P0-01 review Artifact published (audit has no playable build).
 ## 2026-12-03 P0-02
 - artifacts/P0-02: baseline from SHA f5b6665e built and run in scratchpad (not in repo). ROKA branch not created (B1).
+## 2026-12-03 Owner APPROVE P0-02
+- P0-02 accepted. P0-03 not started.

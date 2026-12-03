@@ -109,6 +109,7 @@ export default class Player extends Character {
     public noclip = false;
     public questsLoaded = false;
     public invalidateMovement = false;
+    public kicked = false; // ROKA P1-03: set once the anti-cheat rejected this connection.
     public achievementsLoaded = false;
     public displayedManaWarning = false;
     public bypassAntiCheat = false;
@@ -719,6 +720,32 @@ export default class Player extends Character {
     }
 
     /**
+     * ROKA P1-03: server-authoritative position check. A position reported by the client is only
+     * accepted when it is an integer tile inside the map, not a collision tile, and at most
+     * two tiles away from where the server last placed the player.
+     */
+
+    public isValidReportedPosition(x: number, y: number): boolean {
+        if (!Number.isInteger(x) || !Number.isInteger(y)) return false;
+        if (this.map.isColliding(x, y, this)) return false;
+
+        return Math.abs(this.x - x) <= 2 && Math.abs(this.y - y) <= 2;
+    }
+
+    /**
+     * Rejects an invalid client position: the player is put back on the last valid tile.
+     */
+
+    private rejectPosition(reason: string, x: number, y: number): void {
+        if (this.kicked) return;
+
+        this.incrementCheatScore(`[${this.username}] ${reason} (${x},${y}) from (${this.x},${this.y}).`);
+
+        this.moving = false;
+        this.teleport(this.x, this.y, false);
+    }
+
+    /**
      * Used to verify an anomaly within the player's step movement. We check a variety
      * of factors to avoid false-positives.
      * @param x The grid x coordinate we are checking.
@@ -1205,6 +1232,10 @@ export default class Player extends Character {
             this.stopMovement();
         }
 
+        // ROKA P1-03: refuse positions that are out of the map, on a collision tile, or too far away.
+        if (!this.isValidReportedPosition(x, y) || !this.isValidReportedPosition(nextX, nextY))
+            return this.rejectPosition('Invalid movement step', x, y);
+
         // Add 1 to offset errors in calculations/rounding.
         let latency = ~~(performance.now() - timestamp);
 
@@ -1241,6 +1272,9 @@ export default class Player extends Character {
         // Ignore movements that don't follow the packet order.
         if (!this.moving)
             return this.incrementCheatScore('Did not receive movement started packet.');
+
+        // ROKA P1-03: the stopping tile is validated the same way as a step.
+        if (!this.isValidReportedPosition(x, y)) return this.rejectPosition('Invalid stop', x, y);
 
         let entity = this.entities.get(target);
 

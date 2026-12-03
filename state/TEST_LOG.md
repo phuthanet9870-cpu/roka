@@ -9,3 +9,6 @@ tsc --noEmit server: 0 errors. Playwright guest login on server mode and offline
 E2E p1-01-auth.cjs 7/7 PASS (after fixing test harness: restart script PATH, false-pass on connectivity message). Artifact build 7/7 PASS. NOT_TESTED: real MongoDB, reset password, rate limit, session expiry.
 ## 2026-12-03 P1-02 (Node 20.20.2, DATABASE=file)
 p1-02-characters.cjs 14/14 PASS first run; artifact build 5/5 PASS. NOT_TESTED: mobile layout, real MongoDB, migration of pre-P1-02 accounts.
+
+## P1-03 (2026-12-03)
+- packages/e2e/roka/p1-03-movement.cjs: 23/23 PASS (artifacts/P1-03/p1-03-e2e.log); artifact run 5/5 (artifact-results.json).

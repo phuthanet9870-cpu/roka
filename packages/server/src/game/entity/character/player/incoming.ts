@@ -56,6 +56,9 @@ export default class Incoming {
         this.commands = new Commands(player);
 
         this.connection.onMessage(([packet, message]) => {
+            // ROKA P1-03: a kicked player must not be able to act or be moved again.
+            if (this.player.kicked) return;
+
             if (!Utils.validPacket(packet)) {
                 log.error(`Non-existent packet received: ${packet} data: `);
                 log.error(message);

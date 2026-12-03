@@ -1,0 +1,119 @@
+{
+ "results": [
+  {
+   "n": "both clients are in the game with the test hook available",
+   "ok": true,
+   "x": "A=72,72 B=72,72"
+  },
+  {
+   "n": "both clients spawn on the server spawn tile (72,72)",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "client A walks 5 tiles south",
+   "ok": true,
+   "x": "A=72,77"
+  },
+  {
+   "n": "client B sees A at the same tile",
+   "ok": true,
+   "x": "B sees A at 72,77"
+  },
+  {
+   "n": "client B walks west",
+   "ok": true,
+   "x": "B=66,77"
+  },
+  {
+   "n": "client A sees B at the same tile",
+   "ok": true,
+   "x": "A sees B at 66,77"
+  },
+  {
+   "n": "client A cannot walk into the lake (client position)",
+   "ok": true,
+   "x": "A=76,72"
+  },
+  {
+   "n": "what client B sees of A is never a water tile (server position)",
+   "ok": true,
+   "x": "B sees A at 76,72"
+  },
+  {
+   "n": "client A does not stand on a rock tile",
+   "ok": true,
+   "x": "A=68,76"
+  },
+  {
+   "n": "portal pad moves client B to the other pad (74,82)",
+   "ok": true,
+   "x": "B=74,82"
+  },
+  {
+   "n": "client A sees B appear at the destination pad",
+   "ok": true,
+   "x": "A sees B at 74,82"
+  },
+  {
+   "n": "hostile raw client enters the game through the real login protocol",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "hostile client is visible to client B at spawn",
+   "ok": true,
+   "x": "B sees 72,72"
+  },
+  {
+   "n": "control: valid forged steps up to (76,72) are accepted",
+   "ok": true,
+   "x": "B sees 76,72"
+  },
+  {
+   "n": "step onto a water tile (78,72) is rejected and the player is put back",
+   "ok": true,
+   "x": "B sees 76,72"
+  },
+  {
+   "n": "position jump to (120,120) is rejected",
+   "ok": true,
+   "x": "B sees 76,72"
+  },
+  {
+   "n": "out-of-map, fractional and huge coordinates are rejected",
+   "ok": true,
+   "x": "B sees 76,72"
+  },
+  {
+   "n": "forged stop at (100,100) is rejected",
+   "ok": true,
+   "x": "B sees 76,72"
+  },
+  {
+   "n": "hostile client never appears outside its allowed area for any other client",
+   "ok": true,
+   "x": "B sees 76,72"
+  },
+  {
+   "n": "flooding forged positions gets the hostile connection closed by the server",
+   "ok": true,
+   "x": "socket state 3"
+  },
+  {
+   "n": "after the kick the hostile player is gone from other clients",
+   "ok": true,
+   "x": "B sees null"
+  },
+  {
+   "n": "a client joining after the kick does not see the hostile player either (server has really removed it)",
+   "ok": true,
+   "x": "C sees null"
+  },
+  {
+   "n": "after client A disconnects, client B no longer sees A",
+   "ok": true,
+   "x": "B sees null"
+  }
+ ]
+}

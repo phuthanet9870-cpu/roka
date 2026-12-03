@@ -80,6 +80,9 @@ export default class Game {
 
         this.player = new Player('', this);
 
+        // ROKA P1-03: read-only handle used by the automated browser tests.
+        (globalThis as { __rokaGame?: Game }).__rokaGame = this;
+
         this.map = new Map(this);
         this.camera = new Camera(this.map.width, this.map.height, this.map.tileSize);
         this.sprites = new SpritesController();
@@ -204,7 +207,7 @@ export default class Game {
             userAgent: agent
         });
 
-        if (this.storage.isNew()) this.menu.getWelcome().show();
+        // ROKA P1-03: the upstream Kaetram "Welcome" changelog window is not shown (legacy content).
 
         if (this.storage.data.new) {
             this.storage.data.new = false;

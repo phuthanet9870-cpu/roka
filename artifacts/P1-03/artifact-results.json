@@ -1,0 +1,27 @@
+[
+ {
+  "n": "artifact: in game at spawn (72,72)",
+  "ok": true,
+  "x": "72,72"
+ },
+ {
+  "n": "artifact: walks 4 tiles south",
+  "ok": true,
+  "x": "72,76"
+ },
+ {
+  "n": "artifact: stops before the lake",
+  "ok": true,
+  "x": "76,72"
+ },
+ {
+  "n": "artifact: portal pad teleports to (74,82)",
+  "ok": true,
+  "x": "74,82"
+ },
+ {
+  "n": "artifact: no page errors",
+  "ok": true,
+  "x": ""
+ }
+]

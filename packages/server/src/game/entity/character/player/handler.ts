@@ -806,8 +806,15 @@ export default class Handler {
          * It will not accomplish much, but it is enough for now.
          */
 
+        // ROKA P1-03: a connection that was already rejected must not be moved or rejected again,
+        // otherwise a removed player is re-added to the map as a ghost.
+        if (this.player.connection.closed || this.player.kicked) return;
+
         if (this.player.cheatScore > 15) {
-            this.player.sendToSpawn();
+            // The position is reset to the spawn tile in the saved data only; teleporting a player that is
+            // about to be removed leaves a ghost entity on the clients that were watching it.
+            this.player.kicked = true;
+            this.player.updatePosition(this.player.getSpawn().x, this.player.getSpawn().y);
 
             this.player.connection.reject('cheating');
         }

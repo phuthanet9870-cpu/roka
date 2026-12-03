@@ -7,3 +7,5 @@
 - artifacts/P0-02: baseline from SHA f5b6665e built and run in scratchpad (not in repo). ROKA branch not created (B1).
 ## 2026-12-03 Owner APPROVE P0-02
 - P0-02 accepted. P0-03 not started.
+## 2026-12-03 P0-03 layer 1
+- Reset tree to f5b6665e, empty 144x144 room, quests removed, legacy data emptied, offline layer reapplied. See artifacts/P0-03/REPORT.md.

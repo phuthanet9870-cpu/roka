@@ -1,0 +1,42 @@
+<title>Kaetram MMORPG - Playable Web Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:dark}
+html,body{background:#0b121c;margin:0}
+#kboot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b121c;color:#d6e0ea;font:16px system-ui,sans-serif;z-index:99999;padding:16px;text-align:center}
+#kboot b{font-size:26px;letter-spacing:.04em}
+#kbar{width:min(360px,80vw);height:8px;background:#22313f;border-radius:4px;overflow:hidden}
+#kbar i{display:block;height:100%;width:0;background:#e0524e;transition:width .2s}
+#kmsg{font-size:13px;color:#8fa2b5;max-width:60ch}
+</style>
+<div id="kboot"><b>Kaetram</b><div id="kbar"><i></i></div><div id="kmsg">Loading game files…</div></div>
+<script>
+(async () => {
+  let $ = (id) => document.getElementById(id), msg = (t) => ($('kmsg').textContent = t);
+  try {
+    let idx = await (await fetch('index.json')).json(), bufs = [], got = new Array(idx.packs.length).fill(0), total = 1;
+    // Download packs in parallel with progress.
+    await Promise.all(idx.packs.map(async (name, i) => {
+      let r = await fetch(name), len = +r.headers.get('content-length') || 0, chunks = [], recv = 0;
+      if (!r.body) { bufs[i] = new Uint8Array(await r.arrayBuffer()); got[i] = 1; return; }
+      let rd = r.body.getReader();
+      for (;;) { let { done, value } = await rd.read(); if (done) break; chunks.push(value); recv += value.length; got[i] = recv; $('kbar').firstChild.style.width = Math.min(99, got.reduce((a, b) => a + b, 0) / (idx.packs.length * 13e6) * 100) + '%'; }
+      let b = new Uint8Array(recv), o = 0; for (let c of chunks) { b.set(c, o); o += c.length; } bufs[i] = b;
+    }));
+    let cache = {}, bytes = (p) => { let f = idx.files[p]; return f && bufs[f[0]].subarray(f[1], f[1] + f[2]); },
+        url = (p) => { p = p.replace(/^\.?\/?/, '/'); if (cache[p]) return cache[p]; let f = idx.files[p]; if (!f) return null; return (cache[p] = URL.createObjectURL(new Blob([bytes(p)], { type: f[3] }))); },
+        text = (p) => new TextDecoder().decode(bytes(p));
+    // The game asks this hook for every image, sound, font and the in-browser server worker.
+    globalThis.__kaetramAsset = (p) => url(p) || p;
+    globalThis.__kaetramOffline = true;
+    msg('Starting game…');
+    let rewrite = (s) => s.replace(/url\((["']?)(\/(?:img|fonts|audio)\/[^)"'#?]+)([^)"']*)\1\)/g, (m, q, p, rest) => { let u = url(p); return u ? 'url(' + q + u + rest + q + ')' : m; });
+    let style = document.createElement('style'); style.textContent = rewrite(text('app.css')); document.head.appendChild(style);
+    document.body.className = idx.bodyClass || '';
+    document.body.insertAdjacentHTML('beforeend', text('app.html'));
+    let s = document.createElement('script'); s.type = 'module'; s.textContent = text('client.js') + '\n;if(document.readyState==="complete")window.dispatchEvent(new Event("load"));';
+    document.body.appendChild(s);
+    setTimeout(() => { $('kboot')?.remove(); }, 1500);
+  } catch (e) { msg('Could not start the game: ' + (e && e.message || e)); console.error(e); }
+})();
+</script>

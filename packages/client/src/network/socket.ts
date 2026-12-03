@@ -1,4 +1,5 @@
 import Messages from './messages';
+import LocalSocket from './localsocket';
 
 import log from '../lib/log';
 
@@ -53,10 +54,19 @@ export default class Socket {
         host ||= this.config.host;
         port ||= this.config.port;
 
+        // Local modification: when the configured host is a loopback/wildcard address but the page
+        // is opened from another hostname (LAN, Docker, remote preview), connect back to that hostname.
+        if (['localhost', '127.0.0.1', '0.0.0.0', ''].includes(host) && !this.config.ssl)
+            host = globalThis.location?.hostname || host;
+
         let url = this.config.ssl ? `wss://${host}` : `ws://${host}:${port}`;
 
         // Create a websocket connection with the url generated.
-        this.connection = new WebSocket(url);
+        // Local modification: ?offline=1 runs the server code in a Web Worker instead of a WebSocket.
+        this.connection = (globalThis as { __kaetramOffline?: boolean }).__kaetramOffline ||
+        new URLSearchParams(window.location.search).get('offline') === '1'
+            ? (new LocalSocket() as unknown as WebSocket)
+            : new WebSocket(url);
 
         // Handler for when a connection is successfully established.
         this.connection.addEventListener('open', this.handleConnection.bind(this));

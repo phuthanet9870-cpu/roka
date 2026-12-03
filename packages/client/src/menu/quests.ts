@@ -44,7 +44,10 @@ export default class Quests extends Menu {
             }
         }
 
-        this.buildLog(this.player.quests.tutorial);
+        // ROKA: no quests exist, so there may be no entry to display.
+        let [first] = Object.values(this.player.quests);
+
+        if (first) this.buildLog(first);
     }
 
     /**

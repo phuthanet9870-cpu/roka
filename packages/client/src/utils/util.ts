@@ -1,3 +1,4 @@
+import asset from './asset';
 import { onSecondaryPress } from './press';
 
 import Sprite from '../entity/sprite';
@@ -117,7 +118,7 @@ export default {
         // Use the last block as the key if we are extracting a key path.
         if (blocks.length > 1) itemKey = blocks.at(-1)!;
 
-        return `url("/img/sprites/items/${itemKey}.png")`;
+        return `url("${asset(`/img/sprites/items/${itemKey}.png`)}")`;
     },
 
     /**
@@ -129,7 +130,7 @@ export default {
     getEquipmentPlaceholderURL(type: Modules.Equipment): string {
         let equipment = Modules.Equipment[type].toLowerCase();
 
-        return `url("img/interface/equipment/${equipment}.png")`;
+        return `url("${asset(`/img/interface/equipment/${equipment}.png`)}")`;
     },
 
     /**

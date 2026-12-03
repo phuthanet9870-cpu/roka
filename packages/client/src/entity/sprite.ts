@@ -1,3 +1,4 @@
+import asset from '../utils/asset';
 import Animation from './animation';
 
 import Utils from '../utils/util';
@@ -86,7 +87,7 @@ export default class Sprite {
         this.image = new Image();
 
         this.image.crossOrigin = 'Anonymous';
-        this.image.src = this.path;
+        this.image.src = asset(this.path);
 
         // Callback for when the image successfully loads.
         this.image.addEventListener('load', () => {

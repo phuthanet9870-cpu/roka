@@ -68,4 +68,9 @@ function init(): void {
 }
 
 // Check compatibility for the browser and environment we're running this in.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) init();
+if (
+    import.meta.env.PROD &&
+    'serviceWorker' in navigator &&
+    !(globalThis as { __kaetramOffline?: boolean }).__kaetramOffline
+)
+    init();

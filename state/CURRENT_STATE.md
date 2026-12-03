@@ -1,8 +1,8 @@
 # CURRENT STATE
 Project: ROKA Online V2.6
-Status: READY_FOR_REVIEW (P0-01)
-Active task: P0-01 — audit complete, awaiting owner review and license decision
-Last accepted task: none
+Status: P0-01 ACCEPTED (owner APPROVE); P0-02 awaiting CONTINUE + B1 decision
+Active task: none (P0-02 not started)
+Last accepted task: P0-01
 Repository/commit: /home/user/roka branch claude/tender-cannon-rdc9qd (pre-ROKA experiment, see artifacts/P0-01/KAETRAM_AUDIT.md §6). Upstream pinned f5b6665ef035ba79816458b92cbe77204042a318.
 Implementation: none for ROKA. Pre-ROKA offline Kaetram experiment exists (not a deliverable).
 Tests: no game tests run in P0-01 (audit only).

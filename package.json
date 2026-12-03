@@ -1,0 +1,12 @@
+{
+  "name": "roka-online",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "npm run dev -w @roka/client",
+    "build": "npm run build -w @roka/client",
+    "typecheck": "npm run typecheck -w @roka/client",
+    "test": "npm run test -w @roka/client"
+  }
+}

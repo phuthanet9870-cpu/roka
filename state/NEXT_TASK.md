@@ -1,5 +1,4 @@
 # NEXT TASK
-ID: P0-03 (clean shell + dependency map) — NOT STARTED; depends on APPROVE P0-02 and B1 decision (source modification BLOCKED).
-Goal: clean baseline worktree from pinned SHA, Node 20, yarn install --immutable, build, run, smoke test, dependency license list.
-Acceptance/commands: artifacts/P0-01/REPORT.md §5.
-If owner wants changes: REWORK P0-01 <details>. Unfinished: none for P0-01.
+ID: P1-01 — NOT STARTED; needs owner CONTINUE. Read ROADMAP section in ROKA_MASTER_PROMPT_V2.6.md before proposing scope.
+Carry-over (not blocking, tracked): P0-03b legacy code removal + negative tests, see state/DECISIONS.md 2026-12-03.
+Rule: every finished task ends with a playable Artifact (https://claude.ai/artifact/RvwNNhacfknbdeeYNsdafU is the current shell).

@@ -9,3 +9,5 @@
 - P0-02 accepted. P0-03 not started.
 ## 2026-12-03 P0-03 layer 1
 - Reset tree to f5b6665e, empty 144x144 room, quests removed, legacy data emptied, offline layer reapplied. See artifacts/P0-03/REPORT.md.
+## 2026-12-03 Owner APPROVE P0-03
+- Accepted as layer 1; P0-03b carry-over recorded.

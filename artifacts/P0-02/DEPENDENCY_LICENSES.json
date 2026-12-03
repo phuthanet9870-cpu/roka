@@ -1,0 +1,40 @@
+{
+ "packages": 1352,
+ "by_license": {
+  "MIT": 1106,
+  "ISC": 82,
+  "MIT-0": 44,
+  "Apache-2.0": 43,
+  "BSD-2-Clause": 25,
+  "BSD-3-Clause": 21,
+  "None": 10,
+  "CC0-1.0": 4,
+  "Unlicense": 2,
+  "BlueOak-1.0.0": 2,
+  "0BSD": 1,
+  "(BSD-2-Clause OR MIT OR Apache-2.0)": 1,
+  "Python-2.0": 1,
+  "CC-BY-4.0": 1,
+  "LGPL-3.0": 1,
+  "(MIT OR CC0-1.0)": 1,
+  "MPL-2.0": 1,
+  "(MIT AND Zlib)": 1,
+  "CC-BY-3.0": 1,
+  "(AFL-2.1 OR BSD-3-Clause)": 1,
+  "MIT OR Apache2": 1,
+  "(MIT OR Apache-2.0)": 1,
+  "(MIT OR WTFPL)": 1
+ },
+ "no_license_field": [
+  "cli-table",
+  "uWebSockets.js",
+  "map-stream",
+  "@kaetram/server",
+  "@kaetram/admin",
+  "@kaetram/hub",
+  "@kaetram/common",
+  "@kaetram/tools",
+  "@kaetram/client",
+  "@kaetram/e2e"
+ ]
+}

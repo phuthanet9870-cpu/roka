@@ -1,6 +1,5 @@
 ---
 import { Schema } from 'astro-seo-schema';
-import { GoogleAnalytics } from '@astrolib/analytics';
 import { t, dir, getLanguage } from '@kaetram/common/i18n';
 
 export interface Props {
@@ -28,8 +27,7 @@ let name = t('game:NAME'),
 
         <title>{name}{title ? ` | ${title}` : ''}</title>
 
-        <GoogleAnalytics id="G-SLX5NNTBX4" partytown />
-
+        {/* Local modification: Google Analytics removed so the game works fully offline. */}
         <!-- Meta -->
         <meta name="application-name" content="Kaetram" />
         <meta name="description" content={description} />

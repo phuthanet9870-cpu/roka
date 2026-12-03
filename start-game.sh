@@ -34,5 +34,7 @@ fi
 trap 'kill 0' EXIT
 (cd packages/server && yarn start) &
 (cd packages/client && yarn start) &
-echo ">> Game:   http://localhost:9000/   (server ws://localhost:9001)"
+URL="http://localhost:9000/?guest=1"   # ?guest=1 skips the login screen and enters the game directly
+echo ">> Game: $URL   (server ws://localhost:9001, works fully offline)"
+( sleep 6; (xdg-open "$URL" || open "$URL") >/dev/null 2>&1 || true ) &
 wait

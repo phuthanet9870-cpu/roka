@@ -208,6 +208,13 @@ export default class App {
         this.loadLogin();
         this.loadWorlds();
 
+        // Local modification: opening the page with ?guest=1 skips the login screen and enters as a guest.
+        if (new URLSearchParams(window.location.search).get('guest') === '1') {
+            this.guest.checked = true;
+            this.guest.dispatchEvent(new Event('change', { bubbles: true }));
+            this.loginButton.click();
+        }
+
         if (!('indexedDB' in window))
             this.setValidation(
                 'validation-warning',

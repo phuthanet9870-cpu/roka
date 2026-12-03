@@ -10,7 +10,7 @@
 ./start-game.sh        # Linux/macOS      (start-game.bat on Windows)
 ```
 First run creates `.env`; read `LICENSE` and `LICENSE_OPL`, set `ACCEPT_LICENSE=true`, run it again.
-Then open <http://localhost:9000/> (WebSocket server on port 9001). Tick **Play as a guest** and press LOGIN.
+The browser opens directly into the game as a guest: <http://localhost:9000/?guest=1> (server on port 9001). No internet is needed to play; only the first `yarn install` needs it.
 
 ## Docker (not tested by the author — no Docker daemon in the sandbox)
 ```bash

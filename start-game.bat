@@ -18,4 +18,6 @@ if not exist packages\server\dist\main.js (pushd packages\server & call yarn bui
 if not exist packages\client\dist\index.html (pushd packages\client & call yarn build & popd)
 start "kaetram-server" cmd /c "cd packages\server && yarn start"
 start "kaetram-client" cmd /c "cd packages\client && yarn start"
-echo Game: http://localhost:9000/
+timeout /t 6 >nul
+start "" "http://localhost:9000/?guest=1"
+echo Game: http://localhost:9000/?guest=1

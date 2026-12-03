@@ -1,7 +1,7 @@
 # CURRENT STATE
 Project: ROKA Online V2.6
-Status: P0-01, P0-02, P0-03 ACCEPTED (P0-03 accepted as layer 1; carry-over open); P1-01 awaiting CONTINUE
-Active task: none
+Status: P1-01 READY_FOR_REVIEW; P0-01..P0-03 ACCEPTED
+Active task: P1-01 delivered, awaiting review
 Last accepted task: P0-03
 Repository/commit: /home/user/roka branch claude/tender-cannon-rdc9qd (pre-ROKA experiment, see artifacts/P0-01/KAETRAM_AUDIT.md §6). Upstream pinned f5b6665ef035ba79816458b92cbe77204042a318.
 Implementation: none for ROKA. Pre-ROKA offline Kaetram experiment exists (not a deliverable).

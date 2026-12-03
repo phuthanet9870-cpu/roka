@@ -5,3 +5,5 @@ Verification commands run (exit 0 unless noted): git rev-parse HEAD on clean clo
 yarn install --immutable exit 0; yarn build exit 0; server+hub+client up; Playwright guest login OK, HP 69/69 MP 44/44 (artifacts/P0-02/*.png). Default build with HUB_ENABLED=false: LOGIN disabled. NOT_TESTED: movement/chat sync, DB, Docker.
 ## 2026-12-03 P0-03 (Node 20.20.2)
 tsc --noEmit server: 0 errors. Playwright guest login on server mode and offline artifact build: no console errors besides expected DB message; walk to map edge OK. NOT_TESTED: negative tests, 2-client sync, persistence.
+## 2026-12-03 P1-01 (Node 20.20.2, DATABASE=file)
+E2E p1-01-auth.cjs 7/7 PASS (after fixing test harness: restart script PATH, false-pass on connectivity message). Artifact build 7/7 PASS. NOT_TESTED: real MongoDB, reset password, rate limit, session expiry.

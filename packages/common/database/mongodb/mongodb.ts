@@ -38,7 +38,8 @@ export default class MongoDB {
         private databaseName: string,
         private tls: boolean,
         srv: boolean,
-        authSource: string
+        authSource: string,
+        private clientFactory?: () => MongoClient
     ) {
         let srvInsert = srv ? 'mongodb+srv' : 'mongodb',
             authInsert = username && password ? `${username}:${password}@` : '',
@@ -56,7 +57,7 @@ export default class MongoDB {
      */
 
     public createConnection(): void {
-        let client = new MongoClient(this.connectionUrl, {
+        let client = this.clientFactory?.() ?? new MongoClient(this.connectionUrl, {
             connectTimeoutMS: 5000,
             serverSelectionTimeoutMS: 5000,
             wtimeoutMS: 10,

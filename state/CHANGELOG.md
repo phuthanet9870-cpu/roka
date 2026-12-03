@@ -11,3 +11,5 @@
 - Reset tree to f5b6665e, empty 144x144 room, quests removed, legacy data emptied, offline layer reapplied. See artifacts/P0-03/REPORT.md.
 ## 2026-12-03 Owner APPROVE P0-03
 - Accepted as layer 1; P0-03b carry-over recorded.
+## 2026-12-03 P1-01
+- File-backed MongoDB-compatible store (DATABASE=file), browser snapshot persistence, register/login E2E tests, Artifact v5. See artifacts/P1-01/REPORT.md.

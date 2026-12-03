@@ -35,6 +35,7 @@ export interface Config {
 
     database: DatabaseTypes;
     skipDatabase: boolean;
+    filedbPath: string; // JSON file used when DATABASE='file'
 
     mongodbHost: string;
     mongodbPort: number;

@@ -209,10 +209,7 @@ export default class App {
         this.loadWorlds();
 
         // Local modification: opening the page with ?guest=1 skips the login screen and enters as a guest.
-        if (
-            (globalThis as { __kaetramOffline?: boolean }).__kaetramOffline ||
-            new URLSearchParams(window.location.search).get('guest') === '1'
-        ) {
+        if (new URLSearchParams(window.location.search).get('guest') === '1') {
             this.guest.checked = true;
             this.guest.dispatchEvent(new Event('change', { bubbles: true }));
             this.loginButton.click();

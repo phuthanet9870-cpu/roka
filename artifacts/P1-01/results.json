@@ -1,0 +1,40 @@
+{
+ "user": "(random test user)",
+ "results": [
+  {
+   "name": "register with mismatching password is refused",
+   "ok": true,
+   "note": "Passwords do not match."
+  },
+  {
+   "name": "register a new account and enter the game",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "duplicate username refused",
+   "ok": true,
+   "note": "The username you have entered already exists."
+  },
+  {
+   "name": "wrong password refused",
+   "ok": true,
+   "note": "You have entered the wrong username or password."
+  },
+  {
+   "name": "unknown account refused",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "login works after full server restart (account persisted)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "second simultaneous session for the same account refused (message must be about the session, not connectivity)",
+   "ok": true,
+   "note": "The player is already logged in!"
+  }
+ ]
+}

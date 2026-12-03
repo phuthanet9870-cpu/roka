@@ -28,7 +28,8 @@ for (let key in parsed)
     ] = parsed[key];
 
 Object.assign(config, {
-    skipDatabase: true,
+    database: 'file',
+    skipDatabase: false,
     hubEnabled: false,
     apiEnabled: false,
     discordEnabled: false,

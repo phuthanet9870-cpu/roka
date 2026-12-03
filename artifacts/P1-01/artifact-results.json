@@ -1,0 +1,40 @@
+{
+ "R": [
+  {
+   "n": "login screen is shown (no automatic guest)",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "register and enter the game",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "account snapshot written to localStorage",
+   "ok": true,
+   "x": "bytes=25615"
+  },
+  {
+   "n": "after page reload the login screen shows again",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "unknown account refused",
+   "ok": true,
+   "x": "You have entered the wrong username or password. | You have entered the wrong username or password. | You have entered the wrong username or password."
+  },
+  {
+   "n": "wrong password refused",
+   "ok": true,
+   "x": "You have entered the wrong username or password. | You have entered the wrong username or password. | You have entered the wrong username or password."
+  },
+  {
+   "n": "login with the saved account after reload",
+   "ok": true,
+   "x": ""
+  }
+ ],
+ "errs": []
+}

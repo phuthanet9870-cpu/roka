@@ -1,0 +1,2183 @@
+{
+ "revision": "f5b6665ef035ba79816458b92cbe77204042a318",
+ "method": "regex import scan of .ts under server/src, client/src, common; path-rule classification (first pass, NOT semantic)",
+ "class_counts": {
+  "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)": 246,
+  "KEEP_CORE": 70,
+  "REMOVE_LEGACY": 56,
+  "REPLACE_GAMEPLAY": 46
+ },
+ "files_total": 418,
+ "legacy_remove_files": 56,
+ "coupling_points": {
+  "server/src/controllers/commands.ts": [
+   "server/src/game/entity/character/player/achievement/achievement.ts",
+   "server/src/game/entity/character/player/quest/quest.ts",
+   "server/src/game/entity/character/player/skill/skill.ts"
+  ],
+  "server/src/controllers/entities.ts": [
+   "server/src/game/entity/objects/resource/impl/fishspot.ts",
+   "server/src/game/entity/objects/resource/impl/foraging.ts",
+   "server/src/game/entity/objects/resource/impl/rock.ts",
+   "server/src/game/entity/objects/resource/impl/tree.ts"
+  ],
+  "server/src/game/entity/character/player/player.ts": [
+   "server/src/game/entity/character/player/achievements.ts",
+   "server/src/game/entity/character/player/quests.ts",
+   "server/src/game/entity/character/player/skill/skill.ts",
+   "server/src/game/entity/character/player/skills.ts",
+   "server/src/game/minigames/minigame.ts"
+  ],
+  "server/src/game/entity/entity.ts": [
+   "server/src/game/entity/objects/resource/impl/fishspot.ts",
+   "server/src/game/entity/objects/resource/impl/foraging.ts",
+   "server/src/game/entity/objects/resource/impl/rock.ts",
+   "server/src/game/entity/objects/resource/impl/tree.ts"
+  ],
+  "server/src/game/world.ts": [
+   "server/src/game/minigames/minigames.ts"
+  ]
+ },
+ "opcode_enums": [
+  "Login",
+  "List",
+  "Equipment",
+  "Movement",
+  "Target",
+  "Combat",
+  "Projectile",
+  "Network",
+  "Container",
+  "Ability",
+  "Quest",
+  "Achievement",
+  "Notification",
+  "Experience",
+  "NPC",
+  "Trade",
+  "Enchant",
+  "Guild",
+  "Pointer",
+  "Store",
+  "Overlay",
+  "Camera",
+  "Command",
+  "Skill",
+  "Minigame",
+  "MinigameState",
+  "MinigameActions",
+  "Bubble",
+  "Effect",
+  "Friends",
+  "Player",
+  "Crafting",
+  "LootBag",
+  "Pet",
+  "Interface"
+ ],
+ "legacy_opcode_enums_first_pass": [
+  "Ability",
+  "Quest",
+  "Achievement",
+  "Enchant",
+  "Skill",
+  "Minigame",
+  "MinigameState",
+  "MinigameActions",
+  "Crafting",
+  "LootBag",
+  "Pet"
+ ],
+ "files": {
+  "client/src/app.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 6
+  },
+  "client/src/controllers/audio.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "client/src/controllers/bubble.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "client/src/controllers/chat.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "client/src/controllers/entities.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 20,
+   "imported_by": 6
+  },
+  "client/src/controllers/hud.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "client/src/controllers/info.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "client/src/controllers/input.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 25,
+   "imported_by": 3
+  },
+  "client/src/controllers/joystick.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "client/src/controllers/menu.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 25,
+   "imported_by": 2
+  },
+  "client/src/controllers/pointer.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 2
+  },
+  "client/src/controllers/sprites.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 5
+  },
+  "client/src/controllers/zoning.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "client/src/entity/animation.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 6
+  },
+  "client/src/entity/character/character.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 6,
+   "imported_by": 14
+  },
+  "client/src/entity/character/handler.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "client/src/entity/character/mob/mob.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "client/src/entity/character/pet/pet.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "client/src/entity/character/player/ability.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "client/src/entity/character/player/equipment.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 3
+  },
+  "client/src/entity/character/player/friend.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "client/src/entity/character/player/handler.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "client/src/entity/character/player/player.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 16,
+   "imported_by": 20
+  },
+  "client/src/entity/character/player/skill.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 2
+  },
+  "client/src/entity/character/player/task.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 3
+  },
+  "client/src/entity/entity.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 8,
+   "imported_by": 16
+  },
+  "client/src/entity/npc/npc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "client/src/entity/objects/chest.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "client/src/entity/objects/effect.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "client/src/entity/objects/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 4
+  },
+  "client/src/entity/objects/projectile.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 3
+  },
+  "client/src/entity/objects/resource/impl/fishspot.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "client/src/entity/objects/resource/impl/foraging.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "client/src/entity/objects/resource/impl/rock.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "client/src/entity/objects/resource/impl/tree.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 3
+  },
+  "client/src/entity/objects/resource/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 6
+  },
+  "client/src/entity/sprite.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 6
+  },
+  "client/src/game.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 30,
+   "imported_by": 25
+  },
+  "client/src/lib/astar.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "client/src/lib/i18n.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 0
+  },
+  "client/src/lib/log.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 18
+  },
+  "client/src/lib/pwa.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "client/src/lib/sentry.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "client/src/main.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 0
+  },
+  "client/src/map/grids.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 3
+  },
+  "client/src/map/map.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 9
+  },
+  "client/src/map/tile.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 2
+  },
+  "client/src/menu/achievements.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "client/src/menu/actions.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "client/src/menu/bank.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 6,
+   "imported_by": 1
+  },
+  "client/src/menu/crafting.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 5,
+   "imported_by": 1
+  },
+  "client/src/menu/enchant.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "client/src/menu/equipments.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 8,
+   "imported_by": 1
+  },
+  "client/src/menu/friends.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 6,
+   "imported_by": 2
+  },
+  "client/src/menu/guilds.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 5,
+   "imported_by": 2
+  },
+  "client/src/menu/header.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "client/src/menu/interact.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "client/src/menu/inventory.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 6,
+   "imported_by": 7
+  },
+  "client/src/menu/leaderboards.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "client/src/menu/lootbag.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "client/src/menu/menu.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 3,
+   "imported_by": 24
+  },
+  "client/src/menu/notification.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "client/src/menu/profile/impl/skills.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 5,
+   "imported_by": 1
+  },
+  "client/src/menu/profile/impl/state.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 5,
+   "imported_by": 1
+  },
+  "client/src/menu/profile/profile.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 5,
+   "imported_by": 1
+  },
+  "client/src/menu/quest.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 5,
+   "imported_by": 1
+  },
+  "client/src/menu/quests.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "client/src/menu/quickslots.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 2,
+   "imported_by": 0
+  },
+  "client/src/menu/settings.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "client/src/menu/store.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 7,
+   "imported_by": 2
+  },
+  "client/src/menu/trade.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 5,
+   "imported_by": 2
+  },
+  "client/src/menu/warp.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "client/src/menu/welcome.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "client/src/network/connection.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 30,
+   "imported_by": 1
+  },
+  "client/src/network/messages.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "client/src/network/socket.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 2
+  },
+  "client/src/renderer/bubbles/blob.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "client/src/renderer/camera.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 6
+  },
+  "client/src/renderer/canvas.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "client/src/renderer/infos/splat.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "client/src/renderer/minigame.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "client/src/renderer/overlays.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 2
+  },
+  "client/src/renderer/pointers/arrow.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "client/src/renderer/renderer.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 19,
+   "imported_by": 6
+  },
+  "client/src/renderer/updater.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "client/src/renderer/webgl/layer.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "client/src/renderer/webgl/shader.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "client/src/renderer/webgl/tileset.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "client/src/renderer/webgl/webgl.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 3
+  },
+  "client/src/reset.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "client/src/utils/detect.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 10
+  },
+  "client/src/utils/pathfinder.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 2
+  },
+  "client/src/utils/press.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 4
+  },
+  "client/src/utils/storage.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "client/src/utils/timer.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "client/src/utils/tooltip.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "client/src/utils/transition.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "client/src/utils/util.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 27
+  },
+  "common/api/discord.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "common/api/minigame.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 5
+  },
+  "common/config.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 19
+  },
+  "common/database/database.ts": {
+   "class": "KEEP_CORE",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "common/database/mongodb/creator.ts": {
+   "class": "KEEP_CORE",
+   "imports": 5,
+   "imported_by": 3
+  },
+  "common/database/mongodb/loader.ts": {
+   "class": "KEEP_CORE",
+   "imports": 8,
+   "imported_by": 1
+  },
+  "common/database/mongodb/mongodb.ts": {
+   "class": "KEEP_CORE",
+   "imports": 6,
+   "imported_by": 8
+  },
+  "common/i18n/de/crafting.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/de/enchant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/de/game.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/de/guilds.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/de/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/de/misc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/de/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/de/store.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/de/warps.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/en/crafting.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/en/enchant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/en/game.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/en/guilds.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/en/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/en/misc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/en/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/en/store.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/en/warps.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/es/crafting.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/es/enchant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/es/game.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/es/guilds.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/es/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/es/misc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/es/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/es/store.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/es/warps.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/fr/crafting.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/fr/enchant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/fr/game.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/fr/guilds.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/fr/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/fr/misc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/fr/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/fr/store.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/fr/warps.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/index.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 4
+  },
+  "common/i18n/ns.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 0
+  },
+  "common/i18n/options.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 72,
+   "imported_by": 2
+  },
+  "common/i18n/pt/crafting.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/pt/enchant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/pt/game.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/pt/guilds.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/pt/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/pt/misc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/pt/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/pt/store.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/pt/warps.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ro/crafting.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ro/enchant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ro/game.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ro/guilds.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ro/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ro/misc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ro/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ro/store.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ro/warps.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ru/crafting.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ru/enchant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ru/game.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ru/guilds.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ru/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ru/misc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ru/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ru/store.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/ru/warps.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/tl/crafting.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/tl/enchant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/tl/game.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/tl/guilds.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/tl/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/tl/misc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/tl/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/tl/store.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/i18n/tl/warps.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/network/impl/ability.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 7
+  },
+  "common/network/impl/achievement.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 6
+  },
+  "common/network/impl/animation.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/blink.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/bubble.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/camera.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/chat.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/combat.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/command.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/connected.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/container.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/countdown.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/crafting.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 4
+  },
+  "common/network/impl/death.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/despawn.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/effect.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/enchant.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/equipment.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 10
+  },
+  "common/network/impl/experience.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/friends.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 4
+  },
+  "common/network/impl/guild.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 7
+  },
+  "common/network/impl/handshake.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 3
+  },
+  "common/network/impl/heal.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/index.ts": {
+   "class": "KEEP_CORE",
+   "imports": 52,
+   "imported_by": 29
+  },
+  "common/network/impl/interface.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/list.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/lootbag.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/map.ts": {
+   "class": "KEEP_CORE",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "common/network/impl/minigame.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/movement.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/music.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/network.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 3
+  },
+  "common/network/impl/notification.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/npc.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 3
+  },
+  "common/network/impl/overlay.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 4
+  },
+  "common/network/impl/player.ts": {
+   "class": "KEEP_CORE",
+   "imports": 3,
+   "imported_by": 8
+  },
+  "common/network/impl/pointer.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 6
+  },
+  "common/network/impl/points.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/poison.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/pvp.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/quest.ts": {
+   "class": "KEEP_CORE",
+   "imports": 3,
+   "imported_by": 8
+  },
+  "common/network/impl/rank.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/relay.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "common/network/impl/resource.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 3
+  },
+  "common/network/impl/respawn.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/skill.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 7
+  },
+  "common/network/impl/spawn.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/store.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 4
+  },
+  "common/network/impl/sync.ts": {
+   "class": "KEEP_CORE",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "common/network/impl/teleport.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/trade.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 5
+  },
+  "common/network/impl/update.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 2
+  },
+  "common/network/impl/utils.d.ts": {
+   "class": "KEEP_CORE",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/network/impl/welcome.ts": {
+   "class": "KEEP_CORE",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "common/network/index.ts": {
+   "class": "KEEP_CORE",
+   "imports": 3,
+   "imported_by": 222
+  },
+  "common/network/modules.ts": {
+   "class": "KEEP_CORE",
+   "imports": 1,
+   "imported_by": 7
+  },
+  "common/network/opcodes.ts": {
+   "class": "KEEP_CORE",
+   "imports": 0,
+   "imported_by": 2
+  },
+  "common/network/packet.ts": {
+   "class": "KEEP_CORE",
+   "imports": 1,
+   "imported_by": 58
+  },
+  "common/network/packets.ts": {
+   "class": "KEEP_CORE",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/text/en/bank.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/text/en/crafting.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "common/text/en/enchant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/text/en/inventory.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 1
+  },
+  "common/text/en/resource.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 4
+  },
+  "common/text/en/store.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/database.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/entity.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 0
+  },
+  "common/types/global.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/index.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/info.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/item.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/leaderboards.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/map.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/messages/hub.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 0
+  },
+  "common/types/messages/incoming.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 0
+  },
+  "common/types/messages/outgoing.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 50,
+   "imported_by": 0
+  },
+  "common/types/mob.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/network.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 0
+  },
+  "common/types/pet.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/popup.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/resource.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 0
+  },
+  "common/types/slot.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/statistics.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/status.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/types/utils.d.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 0
+  },
+  "common/util/filter.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 3
+  },
+  "common/util/log.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 45
+  },
+  "common/util/utils.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 45
+  },
+  "server/src/args.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/console.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 1
+  },
+  "server/src/controllers/commands.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 15,
+   "imported_by": 1
+  },
+  "server/src/controllers/crafting.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "server/src/controllers/enchanter.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 6,
+   "imported_by": 1
+  },
+  "server/src/controllers/entities.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 23,
+   "imported_by": 3
+  },
+  "server/src/controllers/events.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/controllers/guilds.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 8,
+   "imported_by": 1
+  },
+  "server/src/controllers/incoming.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 6,
+   "imported_by": 1
+  },
+  "server/src/controllers/stores.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 9,
+   "imported_by": 1
+  },
+  "server/src/controllers/warps.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/character.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 14,
+   "imported_by": 16
+  },
+  "server/src/game/entity/character/combat/combat.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 6,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/combat/hit.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 1,
+   "imported_by": 4
+  },
+  "server/src/game/entity/character/effect/poison.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/effect/status.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/mob/handler.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 9,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/mob/mob.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 14,
+   "imported_by": 9
+  },
+  "server/src/game/entity/character/pet/pet.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 4,
+   "imported_by": 3
+  },
+  "server/src/game/entity/character/player/abilities.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/ability/ability.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 4,
+   "imported_by": 10
+  },
+  "server/src/game/entity/character/player/ability/impl/awareness.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/ability/impl/dualistsmark.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/ability/impl/hotshot.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/ability/impl/index.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 8,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/ability/impl/intimidate.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/ability/impl/precognition.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/ability/impl/run.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/ability/impl/secretcalling.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/ability/impl/thickskin.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/achievement/achievement.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 7,
+   "imported_by": 2
+  },
+  "server/src/game/entity/character/player/achievements.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 8,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/containers/container.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "server/src/game/entity/character/player/containers/impl/bank.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/containers/impl/inventory.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/containers/slot.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "server/src/game/entity/character/player/equipment/equipment.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 14
+  },
+  "server/src/game/entity/character/player/equipment/impl/armourskin.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/arrows.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/boots.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/cape.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/chestplate.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/helmet.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/legplates.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/pendant.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/ring.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/shield.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/weapon.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipment/impl/weaponskin.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/equipments.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 19,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/friends.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/handler.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 16,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/incoming.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 19,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/player.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 38,
+   "imported_by": 55
+  },
+  "server/src/game/entity/character/player/quest/impl/ancientlands.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/anvilsechoes.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/artsandcrafts.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/clamchowder.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/codersfallacy.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/codersglitch.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/codersglitch2.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/desertquest.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/evilsanta.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/foresting.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/herbalistdesperation.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/index.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 21,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/minersquest.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/minersquest2.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/ricksroll.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/royaldrama.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/royalpet.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/scavenger.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/scientistspotion.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/seaactivities.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/sorcery.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/impl/tutorial.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/quest/quest.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 9,
+   "imported_by": 23
+  },
+  "server/src/game/entity/character/player/quests.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 9,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/accuracy.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/alchemy.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/archery.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/cooking.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/crafting.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/defense.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/eating.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/fishing.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 6,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/fletching.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/foraging.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/health.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/loitering.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/lumberjacking.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/magic.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/mining.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/smithing.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/impl/strength.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/skill/resourceskill.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 9,
+   "imported_by": 4
+  },
+  "server/src/game/entity/character/player/skill/skill.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 3,
+   "imported_by": 17
+  },
+  "server/src/game/entity/character/player/skills.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 23,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/statistics.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/player/trade.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 6,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/points/hitpoints.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/points/mana.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 1
+  },
+  "server/src/game/entity/character/points/points.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 0,
+   "imported_by": 2
+  },
+  "server/src/game/entity/entity.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 15,
+   "imported_by": 16
+  },
+  "server/src/game/entity/npc/npc.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 8,
+   "imported_by": 10
+  },
+  "server/src/game/entity/objects/chest.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 4
+  },
+  "server/src/game/entity/objects/effect.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 3
+  },
+  "server/src/game/entity/objects/item.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 27
+  },
+  "server/src/game/entity/objects/lootbag.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 8,
+   "imported_by": 3
+  },
+  "server/src/game/entity/objects/projectile.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 2
+  },
+  "server/src/game/entity/objects/resource/impl/fishspot.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "server/src/game/entity/objects/resource/impl/foraging.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "server/src/game/entity/objects/resource/impl/rock.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "server/src/game/entity/objects/resource/impl/tree.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 3,
+   "imported_by": 2
+  },
+  "server/src/game/entity/objects/resource/resource.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 9
+  },
+  "server/src/game/globals/globals.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/globals/impl/light.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 1,
+   "imported_by": 3
+  },
+  "server/src/game/globals/impl/sign.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/globals/lights.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/globals/signs.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/map/areas/area.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 5,
+   "imported_by": 15
+  },
+  "server/src/game/map/areas/areas.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 11
+  },
+  "server/src/game/map/areas/impl/camera.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/map/areas/impl/chest.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 6,
+   "imported_by": 1
+  },
+  "server/src/game/map/areas/impl/dynamic.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "server/src/game/map/areas/impl/minigame.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/map/areas/impl/music.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/map/areas/impl/overlay.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 3,
+   "imported_by": 1
+  },
+  "server/src/game/map/areas/impl/pvp.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/map/areas/index.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "server/src/game/map/grids.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 2,
+   "imported_by": 3
+  },
+  "server/src/game/map/map.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 8,
+   "imported_by": 8
+  },
+  "server/src/game/map/region.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 4,
+   "imported_by": 2
+  },
+  "server/src/game/map/regions.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 12,
+   "imported_by": 4
+  },
+  "server/src/game/minigames/impl/coursing.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "server/src/game/minigames/impl/index.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/game/minigames/impl/teamwar.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "server/src/game/minigames/minigame.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 6,
+   "imported_by": 4
+  },
+  "server/src/game/minigames/minigames.ts": {
+   "class": "REMOVE_LEGACY",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "server/src/game/world.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 26,
+   "imported_by": 33
+  },
+  "server/src/info/formulas.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 3,
+   "imported_by": 9
+  },
+  "server/src/info/loader.ts": {
+   "class": "REPLACE_GAMEPLAY",
+   "imports": 2,
+   "imported_by": 1
+  },
+  "server/src/main.ts": {
+   "class": "ADAPT_CORE_OR_KEEP (NOT_VERIFIED)",
+   "imports": 10,
+   "imported_by": 0
+  },
+  "server/src/network/api.ts": {
+   "class": "KEEP_CORE",
+   "imports": 4,
+   "imported_by": 1
+  },
+  "server/src/network/client.ts": {
+   "class": "KEEP_CORE",
+   "imports": 6,
+   "imported_by": 1
+  },
+  "server/src/network/connection.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 8
+  },
+  "server/src/network/network.ts": {
+   "class": "KEEP_CORE",
+   "imports": 9,
+   "imported_by": 1
+  },
+  "server/src/network/sockethandler.ts": {
+   "class": "KEEP_CORE",
+   "imports": 3,
+   "imported_by": 5
+  },
+  "server/src/network/sockets/uws.ts": {
+   "class": "KEEP_CORE",
+   "imports": 7,
+   "imported_by": 1
+  },
+  "server/src/network/websocket.ts": {
+   "class": "KEEP_CORE",
+   "imports": 2,
+   "imported_by": 1
+  }
+ }
+}

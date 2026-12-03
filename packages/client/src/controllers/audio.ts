@@ -1,4 +1,3 @@
-import asset from '../utils/asset';
 import Util from '../utils/util';
 
 import { Modules } from '@kaetram/common/network';
@@ -126,7 +125,7 @@ export default class AudioController {
      */
 
     private async loadAudio(url: string) {
-        let audio = await fetch(asset(url)),
+        let audio = await fetch(url),
             arrayBuffer = await audio.arrayBuffer(),
             audioBuffer = await this.context.decodeAudioData(arrayBuffer);
 

@@ -1,4 +1,3 @@
-import asset from '../utils/asset';
 import Grids from './grids';
 
 import log from '../lib/log';
@@ -231,7 +230,7 @@ export default class Map {
 
         tilesetInfo.crossOrigin = 'Anonymous';
         tilesetInfo.path = path;
-        tilesetInfo.src = asset(path);
+        tilesetInfo.src = path;
         tilesetInfo.index = index;
         tilesetInfo.firstGid = tileset.firstGid;
         tilesetInfo.lastGid = tileset.lastGid;

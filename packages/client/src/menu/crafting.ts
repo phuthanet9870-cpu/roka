@@ -1,4 +1,3 @@
-import asset from '../utils/asset';
 import Menu from './menu';
 
 import Utils from '../utils/util';
@@ -293,7 +292,7 @@ export default class Crafting extends Menu {
     private getSkillIcon(): string {
         let name = Modules.Skills[this.type].toLowerCase();
 
-        return `url(${asset(`/img/interface/skills/${name}.png`)})`;
+        return `url(/img/interface/skills/${name}.png)`;
     }
 
     /**

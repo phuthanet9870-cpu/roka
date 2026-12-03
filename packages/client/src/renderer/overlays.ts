@@ -1,4 +1,3 @@
-import asset from '../utils/asset';
 import log from '../lib/log';
 
 export default class Overlay {
@@ -19,7 +18,7 @@ export default class Overlay {
             image = `/img/overlays/${name}.png`;
 
         overlay.crossOrigin = 'Anonymous';
-        overlay.src = asset(image);
+        overlay.src = image;
 
         overlay.addEventListener('load', () => log.debug(`Loaded ${name}`));
 

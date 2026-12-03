@@ -7,3 +7,5 @@ yarn install --immutable exit 0; yarn build exit 0; server+hub+client up; Playwr
 tsc --noEmit server: 0 errors. Playwright guest login on server mode and offline artifact build: no console errors besides expected DB message; walk to map edge OK. NOT_TESTED: negative tests, 2-client sync, persistence.
 ## 2026-12-03 P1-01 (Node 20.20.2, DATABASE=file)
 E2E p1-01-auth.cjs 7/7 PASS (after fixing test harness: restart script PATH, false-pass on connectivity message). Artifact build 7/7 PASS. NOT_TESTED: real MongoDB, reset password, rate limit, session expiry.
+## 2026-12-03 P1-02 (Node 20.20.2, DATABASE=file)
+p1-02-characters.cjs 14/14 PASS first run; artifact build 5/5 PASS. NOT_TESTED: mobile layout, real MongoDB, migration of pre-P1-02 accounts.

@@ -45,6 +45,8 @@ export interface PlayerInfo {
     guild: string;
     pet: string;
     resetToken?: ResetToken;
+    account?: string; // ROKA: owning account (the character name is `username`)
+    charClass?: string; // ROKA: knight | archer | mage | priest
 }
 
 /**
@@ -236,6 +238,13 @@ export default class Creator {
     public getPlayerWithHash(player: Player, callback: (playerInfo: PlayerInfo) => void): void {
         let info = Creator.serialize(player);
 
+        // ROKA: characters have no password of their own; the account holds it.
+        if (player.account) {
+            info.password = '';
+
+            return callback(info);
+        }
+
         Utils.hash(player.password, (hash: string) => {
             /**
              * Replace the plaintext password with the hashString we created.
@@ -302,7 +311,9 @@ export default class Creator {
             lastGlobalChat: player.lastGlobalChat,
             guild: player.guild,
             pet: player.pet ? player.pet.key : '',
-            resetToken: undefined // Save token as undefined to prevent it from being saved.
+            resetToken: undefined, // Save token as undefined to prevent it from being saved.
+            account: player.account || undefined,
+            charClass: player.charClass || undefined
         };
     }
 }

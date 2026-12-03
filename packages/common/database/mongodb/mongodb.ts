@@ -6,6 +6,12 @@ import Loader from './loader';
 import Utils from '@kaetram/common/util/utils';
 import log from '@kaetram/common/util/log';
 import Filter from '@kaetram/common/util/filter';
+import { CharactersPacket } from '@kaetram/common/network/impl';
+import {
+    MAX_CHARACTERS,
+    isSelectableClass,
+    isValidCharacterName
+} from '@kaetram/common/util/characters';
 import { MongoClient, ObjectId } from 'mongodb';
 
 import type Player from '@kaetram/server/src/game/entity/character/player/player';
@@ -154,6 +160,146 @@ export default class MongoDB {
                 player.load(Creator.serialize(player));
             });
         });
+    }
+
+    /**
+     * ROKA accounts: a login/register identity that owns up to MAX_CHARACTERS characters.
+     * Accounts are in the `accounts` collection; each character is a `player_info` document
+     * (its `username` is the unique character name, `account` points back to the owner).
+     * Registering only creates the account. The player then creates/selects a character.
+     */
+
+    public registerAccount(player: Player): void {
+        if (!this.hasDatabase()) return;
+
+        if (
+            !Utils.isValidUsername(player.username) ||
+            !Utils.isValidPassword(player.password) ||
+            !Utils.isEmail(player.email) ||
+            Filter.isProfane(player.username)
+        )
+            return player.connection.reject('invalidinput');
+
+        let accounts = this.database.collection('accounts');
+
+        accounts.find({ username: player.username }).toArray().then((byName) => {
+            if (byName.length > 0) return player.connection.reject('userexists');
+
+            accounts.find({ email: player.email }).toArray().then((byEmail) => {
+                if (byEmail.length > 0 && player.email !== '')
+                    return player.connection.reject('emailexists');
+
+                Utils.hash(player.password, (hash: string) => {
+                    accounts
+                        .insertOne({
+                            username: player.username,
+                            password: hash,
+                            email: player.email,
+                            created: Date.now()
+                        })
+                        .then(() => {
+                            player.account = player.username;
+                            this.sendCharacters(player);
+                        });
+                });
+            });
+        });
+    }
+
+    public loginAccount(player: Player): void {
+        if (!this.hasDatabase()) return;
+
+        this.database
+            .collection('accounts')
+            .find({ username: player.username })
+            .toArray()
+            .then((found) => {
+                if (found.length === 0) return player.connection.reject('invalidlogin');
+
+                Utils.compare(player.password, found[0].password as string, (result: boolean) => {
+                    if (!result) return player.connection.reject('invalidlogin');
+
+                    player.account = player.username;
+                    this.sendCharacters(player);
+                });
+            });
+    }
+
+    /** Sends the account's characters (and an optional error) to the client. */
+    public sendCharacters(player: Player, error?: string): void {
+        this.database
+            .collection('player_info')
+            .find({ account: player.account })
+            .toArray()
+            .then((characters) => {
+                player.send(
+                    new CharactersPacket({
+                        characters: characters.map((c) => ({
+                            name: c.username as string,
+                            charClass: (c.charClass as never) ?? 'knight'
+                        })),
+                        max: MAX_CHARACTERS,
+                        error
+                    })
+                );
+            });
+    }
+
+    public createCharacter(player: Player, rawName: unknown, charClass: unknown): void {
+        if (!this.hasDatabase() || !player.account) return player.connection.reject('lost');
+
+        let name = typeof rawName === 'string' ? rawName.trim().toLowerCase() : '';
+
+        if (!isValidCharacterName(name) || Filter.isProfane(name))
+            return this.sendCharacters(player, 'invalidname');
+        if (!isSelectableClass(charClass)) return this.sendCharacters(player, 'classlocked');
+
+        let collection = this.database.collection<PlayerInfo>('player_info');
+
+        collection.find({ account: player.account }).toArray().then((own) => {
+            if (own.length >= MAX_CHARACTERS) return this.sendCharacters(player, 'slotsfull');
+
+            collection.find({ username: name }).toArray().then((taken) => {
+                if (taken.length > 0) return this.sendCharacters(player, 'nameexists');
+
+                // Serialize a fresh character through the normal player defaults.
+                let previous = player.username;
+
+                player.username = name;
+                player.charClass = charClass;
+
+                let info = Creator.serialize(player);
+
+                info.password = '';
+                info.email = '';
+                info.account = player.account;
+                info.charClass = charClass;
+
+                player.username = previous;
+                player.charClass = '';
+
+                collection.insertOne(info).then(() => this.sendCharacters(player));
+            });
+        });
+    }
+
+    public selectCharacter(player: Player, rawName: unknown): void {
+        if (!this.hasDatabase() || !player.account) return player.connection.reject('lost');
+
+        let name = typeof rawName === 'string' ? rawName.trim().toLowerCase() : '';
+
+        this.database
+            .collection<PlayerInfo>('player_info')
+            .find({ username: name, account: player.account })
+            .toArray()
+            .then((found) => {
+                // Not found, or owned by another account: refuse without revealing which.
+                if (found.length === 0) return this.sendCharacters(player, 'nocharacter');
+
+                player.username = name;
+                player.authenticated = true;
+                player.load(found[0]);
+            });
     }
 
     /**

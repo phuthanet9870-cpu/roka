@@ -59,6 +59,7 @@ enum Packets {
     Countdown,
     Pet,
     Resource,
+    Characters,
 
     // Hub <-> Admin
     AdminSync

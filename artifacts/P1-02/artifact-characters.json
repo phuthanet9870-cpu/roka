@@ -1,0 +1,30 @@
+{
+ "R": [
+  {
+   "n": "character window after register",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "two characters created (archer, priest)",
+   "ok": true,
+   "x": "ahri953 — Wind Elf Archer | bran921 — Divine Priest"
+  },
+  {
+   "n": "enter game with the archer",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "after page reload: login lists both characters",
+   "ok": true,
+   "x": "ahri953 — Wind Elf Archer | bran921 — Divine Priest"
+  },
+  {
+   "n": "enter game with the priest",
+   "ok": true,
+   "x": ""
+  }
+ ],
+ "errs": []
+}

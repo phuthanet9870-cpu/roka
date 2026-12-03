@@ -3,8 +3,10 @@ import Storage from './utils/storage';
 import Util from './utils/util';
 import { isMobile } from './utils/detect';
 import { onSecondaryPress } from './utils/press';
+import { CHARACTER_CLASSES } from '@kaetram/common/util/characters';
 
 import type { SerializedServer } from '@kaetram/common/types/network';
+import type { CharactersPacketData } from '@kaetram/common/network/impl/characters';
 
 type EmptyCallback = () => void;
 type KeyDownCallback = (e: KeyboardEvent) => void;
@@ -15,6 +17,15 @@ type RightClickCallback = (position: { x: number; y: number }) => void;
 type MouseMoveCallback = (e: MouseEvent) => void;
 
 type ValidationType = 'status' | 'validation-error' | 'validation-warning';
+
+const CHARACTER_ERRORS: { [key: string]: string } = {
+    invalidname: 'Names are 3-16 characters: letters, digits or _, starting with a letter.',
+    nameexists: 'That character name is already taken.',
+    classlocked: 'That class is not available yet.',
+    slotsfull: 'All character slots are used.',
+    nocharacter: 'Character not found on this account.',
+    loggedin: 'That character is already logged in.'
+};
 
 export default class App {
     public config = globalConfig;
@@ -811,6 +822,120 @@ export default class App {
      * @param callback Data contains username, password, and email
      * if the user is registering.
      */
+
+    /**
+     * ROKA character select/create window (built in code, shown over the intro screen after the
+     * account logs in or registers). `actions` sends the Create/Select requests to the server.
+     */
+
+    public showCharacters(
+        data: CharactersPacketData,
+        actions: { create: (name: string, charClass: string) => void; select: (name: string) => void }
+    ): void {
+        let id = 'character-select',
+            root = document.querySelector<HTMLElement>(`#${id}`) ?? document.createElement('div');
+
+        root.id = id;
+        root.setAttribute('role', 'dialog');
+        root.setAttribute('aria-label', 'Characters');
+        root.style.cssText =
+            'position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(8,12,18,.88);color:#e8ecf2;font:16px/1.4 sans-serif;padding:16px;overflow:auto';
+        root.replaceChildren();
+
+        let panel = document.createElement('div');
+
+        panel.style.cssText =
+            'width:min(560px,100%);display:flex;flex-direction:column;gap:12px;background:#17202b;border:2px solid #4a5a6b;padding:16px';
+
+        let title = document.createElement('h2');
+
+        title.textContent = `Characters (${data.characters.length}/${data.max})`;
+        title.style.margin = '0';
+        panel.append(title);
+
+        let message = document.createElement('div');
+
+        message.id = 'character-message';
+        message.setAttribute('role', 'alert');
+        message.style.cssText = 'min-height:1.4em;color:#ff8f86';
+        message.textContent = data.error ? (CHARACTER_ERRORS[data.error] ?? data.error) : '';
+        panel.append(message);
+
+        let className = (id: string) => CHARACTER_CLASSES.find((c) => c.id === id)?.name ?? id;
+
+        for (let character of data.characters) {
+            let row = document.createElement('div'),
+                label = document.createElement('span'),
+                play = document.createElement('button');
+
+            row.className = 'character-row';
+            row.style.cssText = 'display:flex;gap:12px;align-items:center;justify-content:space-between';
+            label.textContent = `${character.name} — ${className(character.charClass)}`;
+            play.type = 'button';
+            play.textContent = 'PLAY';
+            play.className = 'stroke slice-button';
+            play.dataset.character = character.name;
+            play.addEventListener('click', () => actions.select(character.name));
+            row.append(label, play);
+            panel.append(row);
+        }
+
+        if (data.characters.length < data.max) {
+            let form = document.createElement('form'),
+                name = document.createElement('input'),
+                classes = document.createElement('div');
+
+            form.style.cssText = 'display:flex;flex-direction:column;gap:8px;border-top:1px solid #4a5a6b;padding-top:12px';
+            name.id = 'character-name-input';
+            name.placeholder = 'Character name (3-16: a-z, 0-9, _)';
+            name.maxLength = 16;
+            name.autocomplete = 'off';
+            name.setAttribute('aria-label', 'Character name');
+            name.style.cssText = 'padding:8px;font:inherit';
+            classes.style.cssText = 'display:flex;flex-direction:column;gap:6px';
+
+            for (let [index, c] of CHARACTER_CLASSES.entries()) {
+                let label = document.createElement('label'),
+                    radio = document.createElement('input');
+
+                radio.type = 'radio';
+                radio.name = 'character-class';
+                radio.value = c.id;
+                radio.id = `character-class-${c.id}`;
+                radio.disabled = c.locked;
+                radio.checked = index === 0;
+                label.style.cssText = `display:flex;gap:8px;align-items:flex-start;opacity:${c.locked ? 0.5 : 1}`;
+                label.append(
+                    radio,
+                    Object.assign(document.createElement('span'), {
+                        textContent: `${c.name}${c.locked ? ' (coming soon, locked)' : ''} — ${c.description}`
+                    })
+                );
+                classes.append(label);
+            }
+
+            let create = document.createElement('button');
+
+            create.type = 'submit';
+            create.id = 'character-create';
+            create.textContent = 'CREATE CHARACTER';
+            create.className = 'stroke slice-button';
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                let chosen = form.querySelector<HTMLInputElement>('input[name=character-class]:checked');
+
+                actions.create(name.value, chosen?.value ?? '');
+            });
+            form.append(name, classes, create);
+            panel.append(form);
+        }
+
+        root.append(panel);
+        document.body.append(root);
+        this.toggleLogin(false);
+        document.querySelector<HTMLInputElement>('#character-name-input')?.focus();
+    }
 
     public onLogin(callback: LoginCallback): void {
         this.loginCallback = callback;

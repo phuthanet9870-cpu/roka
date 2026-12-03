@@ -1,0 +1,75 @@
+{
+ "accounts": "random test accounts",
+ "results": [
+  {
+   "n": "after registering, the character window opens with 0 characters",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "demon class is listed and locked",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "too-short character name refused",
+   "ok": true,
+   "x": "Names are 3-16 characters: letters, digits or _, starting with a letter."
+  },
+  {
+   "n": "invalid characters in name refused",
+   "ok": true,
+   "x": "Names are 3-16 characters: letters, digits or _, starting with a letter."
+  },
+  {
+   "n": "create Holy Sword Knight",
+   "ok": true,
+   "x": "knight2651 — Holy Sword Knight"
+  },
+  {
+   "n": "server refuses the locked Demon class even if the client is tampered with",
+   "ok": true,
+   "x": "That class is not available yet."
+  },
+  {
+   "n": "three characters with classes shown",
+   "ok": true,
+   "x": "knight2651 — Holy Sword Knight | archer4491 — Wind Elf Archer | mage1464 — Royal Arcane Mage"
+  },
+  {
+   "n": "create form disappears when all slots are used",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "character name already used by another account refused",
+   "ok": true,
+   "x": "That character name is already taken."
+  },
+  {
+   "n": "create Divine Priest on another account",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "Play enters the game with the chosen character",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "after a server restart the same 3 characters and classes are listed",
+   "ok": true,
+   "x": "knight2651 — Holy Sword Knight | archer4491 — Wind Elf Archer | mage1464 — Royal Arcane Mage"
+  },
+  {
+   "n": "select a different character after restart",
+   "ok": true,
+   "x": ""
+  },
+  {
+   "n": "another account cannot select a character it does not own",
+   "ok": true,
+   "x": "[60,{\"characters\":[{\"name\":\"priest4937\",\"charClass\":\"priest\"}],\"max\":3}] ; [60,{\"characters\":[{\"name\":\"priest4937\",\"charClass\":\"priest\"}],\"max\":3,\"error\":\"nocharacter\"}]"
+  }
+ ]
+}

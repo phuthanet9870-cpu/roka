@@ -9,6 +9,8 @@ export type { HandshakePacket } from '../../network/impl/handshake';
 export { TradePacket } from '../../network/impl/trade';
 
 export interface LoginPacket {
+    name?: string; // Character name (Create/Select)
+    charClass?: string; // Character class id (Create)
     opcode: Opcodes.Login;
     username?: string;
     password?: string;

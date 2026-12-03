@@ -204,8 +204,8 @@ export default class Incoming {
             if (password) this.player.password = password.slice(0, 64);
             if (email) this.player.email = email;
 
-            // Reject connection if player is already logged in.
-            if (this.world.isOnline(this.player.username))
+            // Reject connection if player is already logged in (accounts check per character on select).
+            if (config.skipDatabase && this.world.isOnline(this.player.username))
                 return this.connection.reject('loggedin');
 
             // Proceed directly to login with default player data if skip database is present.
@@ -215,21 +215,30 @@ export default class Incoming {
             }
         }
 
+        // ROKA: with the 'file'/MongoDB databases the credentials belong to an account, characters come after.
+        if (opcode === Opcodes.Login.Create)
+            return this.database.createCharacter(this.player, data.name, data.charClass);
+
+        if (opcode === Opcodes.Login.Select)
+            return this.world.isOnline(String(data.name ?? '').trim().toLowerCase())
+                ? this.database.sendCharacters(this.player, 'loggedin')
+                : this.database.selectCharacter(this.player, data.name);
+
         // Handle login for each particular case.
         switch (opcode) {
             case Opcodes.Login.Login: {
-                // Check the player in other servers first (defaults to false if hub is not present).
-                return this.world.api.isPlayerOnline(this.player.username, (online: boolean) => {
-                    if (online) return this.connection.reject('loggedin');
+                // One authentication per connection; later requests are create/select only.
+                if (this.player.account) return;
 
-                    this.database.login(this.player);
-                });
+                return this.database.loginAccount(this.player);
             }
 
             case Opcodes.Login.Register: {
                 if (config.disableRegister) return this.connection.reject('disabledregister');
 
-                return this.database.register(this.player);
+                if (this.player.account) return;
+
+                return this.database.registerAccount(this.player);
             }
 
             case Opcodes.Login.Guest: {

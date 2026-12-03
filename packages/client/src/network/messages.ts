@@ -42,6 +42,7 @@ import type {
     QuestPacketCallback,
     RankPacketCallback,
     ResourcePacketCallback,
+    CharactersPacketCallback,
     RespawnPacketCallback,
     SkillPacketCallback,
     SpawnPacketCallback,
@@ -107,6 +108,7 @@ export default class Messages {
     private lootBagCallback?: LootBagPacketCallback;
     private countdownCallback?: CountdownPacketCallback;
     private resourceCallback?: ResourcePacketCallback;
+    private charactersCallback?: CharactersPacketCallback;
 
     /**
      * Do not clutter up the Socket class with callbacks,
@@ -169,6 +171,7 @@ export default class Messages {
         this.messages[Packets.LootBag] = () => this.lootBagCallback;
         this.messages[Packets.Countdown] = () => this.countdownCallback;
         this.messages[Packets.Resource] = () => this.resourceCallback;
+        this.messages[Packets.Characters] = () => this.charactersCallback;
     }
 
     /**
@@ -516,6 +519,10 @@ export default class Messages {
 
     public onCountdown(callback: CountdownPacketCallback): void {
         this.countdownCallback = callback;
+    }
+
+    public onCharacters(callback: CharactersPacketCallback): void {
+        this.charactersCallback = callback;
     }
 
     public onResource(callback: ResourcePacketCallback): void {

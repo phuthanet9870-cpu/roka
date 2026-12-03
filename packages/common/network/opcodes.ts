@@ -1,7 +1,9 @@
 export enum Login {
     Login,
     Register,
-    Guest
+    Guest,
+    Create, // Create a character on the logged-in account
+    Select // Enter the game with a character of the account
 }
 
 export enum List {

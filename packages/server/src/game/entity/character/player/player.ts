@@ -119,6 +119,8 @@ export default class Player extends Character {
     // Player info
     public username = '';
     public password = '';
+    public account = ''; // ROKA: account this character belongs to ('' for guests)
+    public charClass = ''; // ROKA: knight | archer | mage | priest
     public email = '';
     public userAgent = '';
     public guild = '';
@@ -241,6 +243,7 @@ export default class Player extends Character {
         this.x = data.x;
         this.y = data.y;
         this.name = data.username;
+        this.charClass = data.charClass || '';
         this.guild = data.guild;
         this.rank = data.rank || Modules.Ranks.None;
         this.ban = data.ban;

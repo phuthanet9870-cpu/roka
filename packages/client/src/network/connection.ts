@@ -69,6 +69,7 @@ import type { TradePacketValues } from '@kaetram/common/network/impl/trade';
 import type { EquipmentPacketValues } from '@kaetram/common/network/impl/equipment';
 import type Resource from '../entity/objects/resource/resource';
 import type { ResourcePacketData } from '@kaetram/common/network/impl/resource';
+import type { CharactersPacketData } from '@kaetram/common/network/impl/characters';
 import type { NetworkPacketData } from '@kaetram/common/network/impl/network';
 
 export default class Connection {
@@ -176,6 +177,7 @@ export default class Connection {
         this.messages.onLootBag(this.handleLootBag.bind(this));
         this.messages.onCountdown(this.handleCountdown.bind(this));
         this.messages.onResource(this.handleResource.bind(this));
+        this.messages.onCharacters(this.handleCharacters.bind(this));
     }
 
     /**
@@ -247,6 +249,8 @@ export default class Connection {
      */
 
     private handleWelcome(data: PlayerData): void {
+        document.querySelector('#character-select')?.remove();
+
         this.game.player.load(data);
 
         this.game.start();
@@ -1579,6 +1583,20 @@ export default class Connection {
      * of the resource based on what the server is telling us.
      * @param info Contains the instance and the state of the resource.
      */
+
+    /**
+     * ROKA: the account is authenticated; show the character select/create window.
+     * Create and select requests go back to the server as Login packets.
+     */
+
+    private handleCharacters(data: CharactersPacketData): void {
+        this.app.showCharacters(data, {
+            create: (name: string, charClass: string) =>
+                this.socket.send(Packets.Login, { opcode: Opcodes.Login.Create, name, charClass }),
+            select: (name: string) =>
+                this.socket.send(Packets.Login, { opcode: Opcodes.Login.Select, name })
+        });
+    }
 
     private handleResource(info: ResourcePacketData): void {
         let entity = this.entities.get(info.instance);

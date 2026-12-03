@@ -32,6 +32,7 @@ Object.assign(config, {
     hubEnabled: false,
     apiEnabled: false,
     discordEnabled: false,
+    tutorialEnabled: false, // offline build: spawn in the real world instead of the locked tutorial room
     debugging: false
 });
 config.hubHost ||= config.host;

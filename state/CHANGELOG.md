@@ -16,3 +16,4 @@
 ## 2026-12-03 Owner APPROVE P1-01
 ## 2026-12-03 P1-02
 - Accounts + up to 3 characters, 4 classes + locked Demon, Characters packet, E2E 14/14. See artifacts/P1-02/REPORT.md.
+## 2026-12-03 Owner APPROVE P1-02

@@ -1,0 +1,47 @@
+{
+  "task": "P0-01",
+  "status": "VERIFIED_FOR_LISTED_FIELDS (see not_verified)",
+  "upstream": {
+    "remote_url": "https://github.com/Kaetram/Kaetram-Open",
+    "commit_sha": "f5b6665ef035ba79816458b92cbe77204042a318",
+    "commit_date": "2026-08-14T18:55:05-06:00",
+    "commit_subject": "Merge pull request #343 from Kaetram/Veradictus-patch-1",
+    "tag": "none (git describe --tags --always returned the short SHA only)",
+    "package_version": "0.5.5 (root package.json)",
+    "clone_is_shallow": true,
+    "clone_git_status": "clean (no output)",
+    "clone_location": "session scratchpad, NOT in the repository"
+  },
+  "hashes_sha256": {
+    "yarn.lock": "4a239cc19d0e565f5a62962a52129bb36c9e67b1f8bf61aa111cea898050ed98",
+    "LICENSE": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+    "LICENSE_OPL": "639eada387e37f55e8bbb5ed8325822cf4900985b2165fa21e65b8a6eee5727e"
+  },
+  "submodules": [
+    {
+      "path": "packages/app",
+      "url": "https://github.com/Kaetram/Kaetram-App",
+      "revision": "NOT_VERIFIED (submodule not initialised; not cloned; not needed for web build)"
+    }
+  ],
+  "toolchain_observed": {
+    "os": "Ubuntu 24.04.5 LTS, kernel 6.18.44-fc-v1157",
+    "node_default": "v22.23.5 (UNSUPPORTED by this revision: uws prebuilt binary missing)",
+    "node_working": "v20.20.2 (installed outside the repo under /opt/node20 earlier in this session)",
+    "yarn": "4.0.0-rc.40 (packageManager field)",
+    "python": "3.13.18",
+    "git": "2.43.0",
+    "docker_cli": "present; daemon NOT reachable (no /var/run/docker.sock)",
+    "mongod": "not installed"
+  },
+  "pinned_by_upstream_but_fetched_live": [
+    "uws = https://github.com/uNetworking/uWebSockets.js.git#commit=e6ecc2102d68d99dc35969b0898fbd201e0f252b (server, hub) - installed from GitHub at install time, not from npm registry"
+  ],
+  "ROKA_baseline_rule": "D022: detached worktree at commit_sha, ROKA branch from that SHA. NOT yet done: this repository's branch claude/tender-cannon-rdc9qd contains a pre-ROKA import with 12 modified upstream files + 28 added files (see KAETRAM_AUDIT.md section 6). P0-02 must rebuild baseline from the SHA above.",
+  "not_verified": [
+    "Whether /home/user/roka commit 1d3ef9e imported exactly this SHA (file-level comparison shows only the 12 listed modifications and added files, no missing source apart from packages/tools/map/data/README.md)",
+    "Full (non-shallow) history, tags and earlier license revisions",
+    "Submodule revision",
+    "Any permission from the Kaetram creators (none supplied)"
+  ]
+}

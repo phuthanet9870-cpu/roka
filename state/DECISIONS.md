@@ -1,0 +1,7 @@
+# DECISIONS (append only)
+Owner decisions D001–D029 are in ROKA_MASTER_PROMPT_V2.6.md (source of truth); not copied here.
+## Proposed by assistant in P0-01 (NOT approved)
+- P-01: treat branch claude/tender-cannon-rdc9qd as a pre-ROKA archive; build ROKA baseline from the pinned SHA in P0-02 (D029: keep history).
+- P-02: BLOCK source-modifying work until the OPL AI clause (B1) is resolved by owner/creators.
+- P-03: stop distributing kaetram-ready-to-play.zip and the old Artifact until B1 is resolved.
+- P-04: after samples, owner decides how to reconcile "existing assets only" with 44 maps / 200+ monsters / 350 skills.

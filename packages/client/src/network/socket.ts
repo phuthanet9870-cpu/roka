@@ -63,7 +63,8 @@ export default class Socket {
 
         // Create a websocket connection with the url generated.
         // Local modification: ?offline=1 runs the server code in a Web Worker instead of a WebSocket.
-        this.connection = new URLSearchParams(window.location.search).get('offline') === '1'
+        this.connection = (globalThis as { __kaetramOffline?: boolean }).__kaetramOffline ||
+        new URLSearchParams(window.location.search).get('offline') === '1'
             ? (new LocalSocket() as unknown as WebSocket)
             : new WebSocket(url);
 

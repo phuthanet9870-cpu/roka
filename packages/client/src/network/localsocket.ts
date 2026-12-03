@@ -1,3 +1,4 @@
+import asset from '../utils/asset';
 /**
  * Local modification: a WebSocket look-alike that talks to the Kaetram server code running in a
  * Web Worker in this same page (public/offline/server-worker.js), so no server process is needed.
@@ -14,7 +15,7 @@ export default class LocalSocket extends EventTarget {
     public constructor() {
         super();
 
-        this.worker = new Worker('/offline/server-worker.js', { type: 'module' });
+        this.worker = new Worker(asset('/offline/server-worker.js'), { type: 'module' });
 
         this.worker.addEventListener('error', () => this.dispatchEvent(new Event('error')));
         this.worker.addEventListener('message', (event: MessageEvent) => {

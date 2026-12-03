@@ -45,3 +45,6 @@ so open `http://<server-ip>:9000/` and make ports 9000 and 9001 reachable. For H
 | `@sentry/cli ... Unable to download` during `yarn install` | `export SENTRYCLI_SKIP_DOWNLOAD=1` (only needed for Sentry sourcemaps). |
 | Server log `No connection established for the database` on login | Expected with `SKIP_DATABASE=true`. |
 | Blank page / redirect to kaetram.com | Use `/` not `/en/` on the production build. |
+
+## Artifact build
+`cd packages/client && yarn build && node artifact/pack.mjs <outDir>` produces `index.html`, `index.json`, `pack*.wasm` (binary containers) for hosting the in-browser game as a single self-contained page.
